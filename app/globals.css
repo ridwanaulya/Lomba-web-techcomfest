@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { background: #F8F5F0; }
+  body { background: #F8F5F0; color: #1B1416; }
+  :focus-visible { outline: 2px solid #6E1F2F; outline-offset: 2px; }
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-muted bg-surface p-5 sm:p-6; }
+  .btn-primary { @apply inline-flex items-center justify-center rounded-lg border border-burgundy bg-burgundy px-5 py-3 text-sm font-semibold text-ivory hover:bg-ink hover:border-ink; }
+  .btn-secondary { @apply inline-flex items-center justify-center rounded-lg border border-ink bg-ivory px-5 py-3 text-sm font-semibold text-ink hover:bg-surface; }
+  .chip { @apply rounded-lg border border-muted bg-ivory px-4 py-2 text-sm text-ink hover:border-burgundy; }
+  .chip-active { @apply border-burgundy bg-burgundy text-ivory hover:border-burgundy; }
+}
