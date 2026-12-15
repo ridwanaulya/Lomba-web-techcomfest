@@ -68,7 +68,20 @@ lib/            Hook useLocalStorage
 tailwind.config.ts   Token warna
 ```
 
+## Catatan Data Dummy (Penting)
+
+Proyek ini adalah **prototipe**. Seluruh data berikut adalah **dummy** dan bukan data nyata:
+
+| Data | Lokasi | Keterangan |
+| --- | --- | --- |
+| Daftar layanan di Peta Bantuan (Unit Konseling, Peer Counselor, Puskesmas, Klinik Pratama) | `lib/data.ts` | Deskripsi, alur janji temu, dan keterangan biaya hanya contoh umum, bukan layanan kampus/klinik tertentu. Tidak ada nomor kontak karangan. |
+| Grafik "Sumber Tekanan Utama" dan statistik 82% di Dasbor Kampus | `lib/dashboardData.ts` | Angka ilustrasi, bukan hasil survei. |
+| Angka "4 · 5 · 0" di strip statistik beranda | `app/page.tsx` | Ditulis manual. |
+
+**Satu-satunya kontak nyata** adalah Healing119 (telepon 119 ext. 8, healing119.id). Verifikasi ulang sebelum rilis publik.
+
+Sebelum dipakai publik: ganti isi `lib/data.ts` dengan layanan kampus/wilayah yang sebenarnya (nama unit, kontak resmi, jam layanan, alur pendaftaran), dan ganti `lib/dashboardData.ts` dengan data agregat asli (hanya tampilkan jika responden n ≥ 5) atau sembunyikan halaman dasbor.
+
 ## Catatan
 
-- Data layanan di Peta Bantuan adalah contoh umum; ganti dengan kontak resmi kampus/wilayah Anda.
-- Angka di Dasbor Kampus adalah data ilustrasi untuk demonstrasi prototipe.
+- Aplikasi tidak menyimpan atau mengirim data ke server; semua tersimpan di browser pengguna.

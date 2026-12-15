@@ -3,7 +3,7 @@ export const DISCLAIMER =
 
 export default function Disclaimer() {
   return (
-    <p role="note" className="rounded-lg border border-muted bg-surface px-4 py-3 text-sm text-ink">
+    <p role="note" className="rounded-[6px] border border-muted bg-surface px-4 py-3 text-sm text-ink">
       <strong className="text-burgundy">Penting: </strong>
       {DISCLAIMER}
     </p>

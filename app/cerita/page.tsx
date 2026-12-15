@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { motion } from "motion/react";
 import CrisisBanner from "@/components/CrisisBanner";
 import Disclaimer from "@/components/Disclaimer";
 import { useLocalStorage } from "@/lib/useLocalStorage";
@@ -106,13 +107,14 @@ export default function CeritaPage() {
     setDone(false);
   }
 
-  if (!ready) return <p className="text-muted">Memuat…</p>;
+  if (!ready) return <p className="text-dim">Memuat…</p>;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="mx-auto max-w-2xl space-y-8">
       {crisis && <CrisisBanner />}
       <header>
-        <h1 className="font-serif text-3xl font-bold sm:text-4xl">Cerita Pertama</h1>
+        <p className="eyebrow">Langkah 1 · Bercerita</p>
+        <h1 className="font-serif text-3xl font-medium sm:text-4xl">Cerita Pertama</h1>
         <p className="mt-2 text-ink/80">
           Empat pertanyaan singkat untuk membantumu merangkum apa yang sedang terjadi.
         </p>
@@ -120,8 +122,8 @@ export default function CeritaPage() {
       <Disclaimer />
 
       {!done ? (
-        <section className="card" aria-live="polite">
-          <div className="mb-4 flex items-center justify-between text-sm text-muted">
+        <motion.section key={step} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="card" aria-live="polite">
+          <div className="mb-4 flex items-center justify-between text-sm text-dim">
             <span>Langkah {step + 1} dari {STEPS.length}</span>
             <div className="h-1.5 w-32 rounded-full border border-muted bg-ivory" aria-hidden>
               <div
@@ -130,8 +132,8 @@ export default function CeritaPage() {
               />
             </div>
           </div>
-          <h2 className="font-serif text-2xl font-bold">{current.title}</h2>
-          <p className="mt-1 text-sm text-muted">{current.hint}</p>
+          <h2 className="font-serif text-2xl font-medium">{current.title}</h2>
+          <p className="mt-1 text-sm text-dim">{current.hint}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             {current.options.map((o) => {
               const on = selected.includes(o);
@@ -167,11 +169,11 @@ export default function CeritaPage() {
               </button>
             )}
           </div>
-        </section>
+        </motion.section>
       ) : (
-        <section className="card space-y-4">
-          <h2 className="font-serif text-2xl font-bold">Ringkasan Cerita Pribadi</h2>
-          <pre className="whitespace-pre-wrap rounded-lg border border-muted bg-ivory p-4 font-sans text-sm">
+        <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="card space-y-4">
+          <h2 className="font-serif text-2xl font-medium">Ringkasan Cerita Pribadi</h2>
+          <pre className="whitespace-pre-wrap rounded-[6px] border border-muted bg-ivory p-4 font-sans text-sm">
             {memo}
           </pre>
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -184,10 +186,10 @@ export default function CeritaPage() {
           </div>
           <div className="flex flex-wrap gap-3 text-sm">
             <a href="/bantuan" className="underline text-burgundy">Cari bantuan yang tepat →</a>
-            <button type="button" className="underline text-muted" onClick={() => setDone(false)}>Ubah jawaban</button>
-            <button type="button" className="underline text-muted" onClick={reset}>Hapus & mulai ulang</button>
+            <button type="button" className="underline text-dim" onClick={() => setDone(false)}>Ubah jawaban</button>
+            <button type="button" className="underline text-dim" onClick={reset}>Hapus & mulai ulang</button>
           </div>
-        </section>
+        </motion.section>
       )}
     </div>
   );

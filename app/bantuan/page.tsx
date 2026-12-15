@@ -3,75 +3,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Disclaimer from "@/components/Disclaimer";
 import CrisisBanner from "@/components/CrisisBanner";
-
-type Cat = "Teman Sebaya" | "Konselor Kampus" | "Puskesmas/Klinik" | "Layanan Krisis";
-type Cost = "Gratis / Ditanggung Kampus" | "Terjangkau (< Rp 50rb)" | "Layanan Publik";
-
-interface Service {
-  name: string;
-  cat: Cat;
-  cost: Cost;
-  costLabel: string;
-  desc: string;
-  tags: string[];
-  contact: string;
-  flow: string;
-  href?: string;
-}
-
-const SERVICES: Service[] = [
-  {
-    name: "Unit Konseling Mahasiswa",
-    cat: "Konselor Kampus",
-    cost: "Gratis / Ditanggung Kampus",
-    costLabel: "Gratis",
-    desc: "Layanan konseling profesional di kampus untuk masalah akademik, relasi, dan emosi.",
-    tags: ["Kerahasiaan Terjamin", "Tatap muka / daring"],
-    contact: "Cek situs/akun resmi kampus atau datang ke gedung layanan kemahasiswaan.",
-    flow: "Daftar via formulir/WhatsApp → pilih jadwal → sesi pertama (±45–60 menit).",
-  },
-  {
-    name: "Peer Counselor / Konselor Sebaya",
-    cat: "Teman Sebaya",
-    cost: "Gratis / Ditanggung Kampus",
-    costLabel: "Gratis",
-    desc: "Mahasiswa terlatih yang siap mendengarkan tanpa menghakimi dan mengarahkan ke bantuan lanjutan.",
-    tags: ["Ramah Mahasiswa", "Suasana santai"],
-    contact: "Tanyakan ke BEM, himpunan psikologi, atau unit kemahasiswaan.",
-    flow: "Hubungi kontak peer counselor → sepakati waktu → ngobrol santai.",
-  },
-  {
-    name: "Puskesmas Terdekat",
-    cat: "Puskesmas/Klinik",
-    cost: "Terjangkau (< Rp 50rb)",
-    costLabel: "BPJS / Terjangkau",
-    desc: "Layanan kesehatan primer, termasuk poli kesehatan jiwa di banyak puskesmas.",
-    tags: ["Poli Jiwa", "Menerima BPJS"],
-    contact: "Datang langsung atau daftar lewat aplikasi Mobile JKN.",
-    flow: "Bawa KTP/KTM & kartu BPJS → daftar poli umum/jiwa → pemeriksaan awal.",
-  },
-  {
-    name: "Klinik Pratama / Layanan Psikologi Kampus",
-    cat: "Puskesmas/Klinik",
-    cost: "Terjangkau (< Rp 50rb)",
-    costLabel: "Terjangkau",
-    desc: "Klinik dengan tarif ramah mahasiswa untuk konsultasi awal.",
-    tags: ["Tarif mahasiswa"],
-    contact: "Tanyakan tarif sebelum datang.",
-    flow: "Telepon/daftar daring → konsultasi awal → rujukan bila perlu.",
-  },
-  {
-    name: "Healing119 / Kemenkes",
-    cat: "Layanan Krisis",
-    cost: "Layanan Publik",
-    costLabel: "Gratis · 24 Jam",
-    desc: "Layanan krisis kesehatan jiwa dari Kementerian Kesehatan, tersedia 24 jam.",
-    tags: ["Layanan Krisis 24 Jam", "Gratis"],
-    contact: "Telepon 119 ext. 8 atau kunjungi healing119.id.",
-    flow: "Telepon 119 → tekan ext. 8 → ceritakan kondisimu kepada petugas.",
-    href: "tel:119,8",
-  },
-];
+import Reveal from "@/components/Reveal";
+import { SERVICES } from "@/lib/data";
 
 const CATS = ["Semua", "Teman Sebaya", "Konselor Kampus", "Puskesmas/Klinik", "Layanan Krisis"] as const;
 const COSTS = ["Semua", "Gratis / Ditanggung Kampus", "Terjangkau (< Rp 50rb)", "Layanan Publik"] as const;
@@ -101,58 +34,59 @@ export default function BantuanPage() {
   );
 
   return (
-    <div className="space-y-8">
-      <header className="max-w-3xl">
-        <h1 className="font-serif text-3xl font-bold sm:text-4xl">Peta Bantuan</h1>
+    <div className="section-gap">
+      <Reveal><header className="max-w-3xl">
+        <p className="eyebrow">Direktori rujukan</p>
+        <h1 className="font-serif text-3xl font-medium sm:text-4xl">Peta Bantuan</h1>
         <p className="mt-2 text-ink/80">Temukan rujukan yang sesuai dengan kebutuhan dan kemampuanmu.</p>
-      </header>
-      <Disclaimer />
+      </header></Reveal>
+      <Reveal delay={0.1}><Disclaimer /></Reveal>
 
       <section aria-label="Filter" className="space-y-4">
         <div>
-          <p className="mb-2 text-sm font-semibold text-muted">Kategori</p>
+          <p className="mb-2 text-sm font-medium text-dim">Kategori</p>
           <div className="flex flex-wrap gap-2">{CATS.map((c) => <Pill key={c} v={c} cur={cat} set={setCat} />)}</div>
         </div>
         <div>
-          <p className="mb-2 text-sm font-semibold text-muted">Biaya</p>
+          <p className="mb-2 text-sm font-medium text-dim">Biaya</p>
           <div className="flex flex-wrap gap-2">{COSTS.map((c) => <Pill key={c} v={c} cur={cost} set={setCost} />)}</div>
         </div>
       </section>
 
       {cat === "Layanan Krisis" && <CrisisBanner />}
 
-      <section className="grid gap-4 md:grid-cols-2">
-        {list.length === 0 && <p className="text-muted">Tidak ada layanan yang cocok dengan filter ini.</p>}
+      <section className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {list.length === 0 && <p className="text-dim">Tidak ada layanan yang cocok dengan filter ini.</p>}
         {list.map((s) => (
-          <article key={s.name} className="card flex flex-col gap-3">
+          <Reveal key={s.name} className="h-full"><article className="card flex h-full flex-col gap-3">
             <div className="flex items-start justify-between gap-3">
-              <h2 className="font-serif text-xl font-bold">{s.name}</h2>
-              <span className="shrink-0 rounded-lg bg-burgundy px-2.5 py-1 text-xs font-semibold text-ivory">{s.costLabel}</span>
+              <h2 className="font-serif text-xl font-medium">{s.name}</h2>
+              <span className="shrink-0 rounded-[6px] bg-burgundy px-2.5 py-1 text-xs font-medium text-ivory">{s.costLabel}</span>
             </div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">{s.cat}</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-dim">{s.cat}</p>
             <p className="text-sm">{s.desc}</p>
             <div className="flex flex-wrap gap-2">
               {s.tags.map((t) => (
-                <span key={t} className="rounded-lg border border-muted bg-ivory px-2 py-0.5 text-xs">{t}</span>
+                <span key={t} className="rounded-[6px] border border-muted bg-ivory px-2 py-0.5 text-xs">{t}</span>
               ))}
             </div>
             <dl className="space-y-1 border-t border-muted pt-3 text-sm">
-              <div><dt className="inline font-semibold">Kontak: </dt><dd className="inline">{s.contact}</dd></div>
-              <div><dt className="inline font-semibold">Alur janji temu: </dt><dd className="inline">{s.flow}</dd></div>
+              <div><dt className="inline font-medium">Kontak: </dt><dd className="inline">{s.contact}</dd></div>
+              <div><dt className="inline font-medium">Alur janji temu: </dt><dd className="inline">{s.flow}</dd></div>
             </dl>
             {s.href && <a href={s.href} className="btn-primary mt-auto">Hubungi 119 ext. 8</a>}
-          </article>
+          </article></Reveal>
         ))}
       </section>
 
-      <section className="card">
-        <h2 className="font-serif text-2xl font-bold">Bagaimana cara membuat janji temu pertama kali</h2>
+      <Reveal><section className="card">
+        <p className="eyebrow">Panduan praktis</p>
+        <h2 className="font-serif text-2xl font-medium">Bagaimana cara membuat janji temu pertama kali</h2>
         <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm">
           {GUIDE.map((g) => <li key={g}>{g}</li>)}
         </ol>
         <Link href="/cerita" className="btn-primary mt-5">Siapkan Ringkasan Ceritaku</Link>
-      </section>
-      <p className="text-xs text-muted">Informasi layanan bersifat contoh umum; pastikan kontak resmi di kampus/wilayahmu.</p>
+      </section></Reveal>
     </div>
   );
 }
