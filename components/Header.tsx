@@ -9,7 +9,7 @@ const NAV = [
   { href: "/cerita", label: "Cerita Pertama" },
   { href: "/bantuan", label: "Peta Bantuan" },
   { href: "/langkah-kecil", label: "Langkah Kecil" },
-  { href: "/dasbor", label: "Dasbor Kampus" },
+  { href: "/dasbor", label: "Dashboard" },
 ];
 
 export default function Header() {
